@@ -50,7 +50,7 @@ player = Actor("bee")
 
 def draw():
 
-    screen.fill(30, 30, 40)
+    screen.fill((30, 30, 40))
 
     for i in range(8):
 
@@ -83,7 +83,7 @@ def draw():
     )
     player.pos = (
         player_col * CELL_SIZE + CELL_SIZE // 2,
-        player_row * CELL_size + CELL_SIZE // 2,
+        player_row * CELL_SIZE + CELL_SIZE // 2,
     )
 
     player.draw()
@@ -92,9 +92,9 @@ def draw():
 
         screen.draw.text(
             "YOU WON THE GAME!",
-            cenetr=(WIDTH //2, HEIGHT //2)<
-            fontsize = 50
-            color=(pink)
+            center=(WIDTH //2, HEIGHT //2),
+            fontsize = 50,
+            color="pink"
         )
 
 def on_key_down(key):
@@ -114,11 +114,39 @@ def on_key_down(key):
     if key == keys.UP:
         new_row-=1
 
-    elif key == keys.DOWN
-        new_col +=1
+    elif key == keys.DOWN:
+        new_row +=1
 
     elif key == keys.LEFT:
-        new_row -=1
+        new_col -=1
+
+    elif key == keys.RIGHT:
+        new_col +=1
+
+    if 0 <= new_row < 8 and 0 <= new_col < 8:
+
+        if maze[new_row][new_col] != 1:
+
+            player_row = new_row
+            player_col = new_col
+
+    if maze[player_row][player_col] == 2:
+
+        current_level += 1
+
+        if current_level < len(levels):
+
+            maze = levels[current_level]
+
+            player_row = 0
+            player_col = 0
+
+        else:
+
+            game_won = True
+
+pgzrun.go()
+
 
 
 
